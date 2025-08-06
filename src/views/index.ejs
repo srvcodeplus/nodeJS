@@ -1,0 +1,42 @@
+<!-- <html lang="en">
+  <%- include('./partials/head.ejs') %>
+  <body>
+    <%- include('./partials/navbar.ejs') %>
+    <div class="content">
+      <% if (users.length > 0) { %> <% users.forEach(user => { %>
+
+      <h3 class="title"><%= user.firstName %> <%= user.lastName %></h3>
+
+      <p><%= user.email %></p>
+
+      <% }) %> <% } else { %>
+      <p>Não há usuários para exibir...</p>
+      <% } %>
+    </div>
+  </body>
+</html> -->
+
+
+<html lang="en">
+  <%- include('./partials/head.ejs') %>
+  <body>
+    <%- include('./partials/navbar.ejs') %>
+    <div class="content">
+      <!-- Verifica se a lista 'users' tem ao menos um item -->
+      <% if (users.length > 0) { %>
+
+        <!-- Para cada usuário no array 'users', renderiza o bloco abaixo -->
+        <% users.forEach(user => { %>
+          <!-- Exibe o nome completo do usuário -->
+          <h3 class="title"><%= user.firstName %> <%= user.lastName %></h3>
+          <!-- Exibe o e-mail do usuário -->
+          <p><%= user.email %></p>
+        <% }) %>
+
+      <!-- Caso não haja nenhum usuário, exibe a mensagem abaixo -->
+      <% } else { %>
+        <p>Não há usuários para exibir...</p>
+      <% } %>
+    </div>
+  </body>
+</html>
